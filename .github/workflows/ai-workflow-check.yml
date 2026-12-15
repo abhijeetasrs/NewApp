@@ -34,10 +34,25 @@ jobs:
     runs-on: ubuntu-latest   # use windows-latest if the solution needs Windows
     steps:
       - uses: actions/checkout@v4
+      # v3: a repository with only SQL (database/, tests/db/) has no .NET solution -> build and test are skipped.
+      # Database changes are proven with tests/db/run_suite.ps1 (needs a test database; see README, optional CI job).
+      - name: Find .NET solution
+        id: dotnet
+        shell: bash
+        run: |
+          if [ -f global.json ] || ls *.sln *.slnx >/dev/null 2>&1; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "No .NET solution: build and test skipped."
+          fi
       - uses: actions/setup-dotnet@v4
+        if: steps.dotnet.outputs.found == 'true'
         with:
           global-json-file: global.json   # or: dotnet-version: '8.0.x'
       - run: dotnet build --configuration Release
+        if: steps.dotnet.outputs.found == 'true'
       - run: dotnet test --configuration Release --no-build
+        if: steps.dotnet.outputs.found == 'true'
       # Enable once the existing code passes it (otherwise every PR fails on old formatting):
       # - run: dotnet format --verify-no-changes
