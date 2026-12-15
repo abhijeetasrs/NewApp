@@ -60,4 +60,5 @@ full    dispatch\pallet_stored_out_flag.sql
 full    jobs_alerts\replenishment_jobs.sql
 full    jobs_alerts\replenishment_alerts.sql
 full    jobs_alerts\sweep_trigger.sql
+full    rules\rule_value_get.sql
 manual  observer\load_one_command_per_resource.sql
