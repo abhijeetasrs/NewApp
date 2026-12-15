@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Git commit-msg hook: every commit message must start with the Jira key.
+# On a ticket branch it must be that branch's key. Works in Git Bash on Windows.
+# Enable once per clone:  git config core.hooksPath .githooks
+
+msg_file="$1"
+first_line=$(head -n1 "$msg_file")
+
+case "$first_line" in
+  Merge*|Revert*|fixup!*|squash!*) exit 0 ;;
+esac
+
+pattern='[A-Z][A-Z0-9]+-[0-9]+'
+branch=$(git branch --show-current 2>/dev/null)
+key=$(printf '%s' "$branch" | grep -oE "$pattern" | head -n1)
+
+if [ -z "$key" ]; then
+  if printf '%s' "$first_line" | grep -qE "^${pattern}[ :]"; then exit 0; fi
+  echo "commit-msg: the message must start with a Jira key, e.g. 'WMS-123 Fix pick-list rounding'." >&2
+  exit 1
+fi
+
+if ! printf '%s' "$first_line" | grep -qE "^${key}[ :]"; then
+  echo "commit-msg: on branch '$branch' the message must start with '$key'." >&2
+  echo "            e.g. '$key Add carton dimension validation'" >&2
+  exit 1
+fi
+exit 0

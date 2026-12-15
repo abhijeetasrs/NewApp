@@ -1,0 +1,5 @@
+# --- AI workflow kit: add these lines to your .gitignore ---
+.pr-body.md
+.claude/settings.local.json
+# database test suite output (one folder per run)
+tests/db/results/

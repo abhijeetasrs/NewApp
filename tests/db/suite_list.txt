@@ -1,0 +1,63 @@
+# Test suite list - one test per line:  <tier>  <file>
+#   smoke  = main flows, run before and after every change (about 10 min)
+#   full   = everything else (the runner's -Tier full runs smoke + full)
+#   manual = load / concurrency tests, only with -Tier manual or -Only
+# Order matters only for readability: every test starts from the same clean database.
+smoke   marking\engine_check_mode.sql
+smoke   marking\lsd_fefo_cutoff.sql
+smoke   marking\source_zone_by_class.sql
+smoke   order\wave_priority.sql
+smoke   order\order_slot_close.sql
+smoke   gtp_qc\gtp_station.sql
+smoke   gtp_qc\tote_pick.sql
+smoke   dispatch\dispatch_tote_credit.sql
+smoke   observer\orphan_commands.sql
+smoke   dms_repl\scheduler.sql
+smoke   dms_repl\failed_move_close.sql
+smoke   ha_repl\hat_wave_close.sql
+smoke   ha_repl\failed_task_slot_skip.sql
+full    order\mandatory_fields.sql
+full    order\dispatch_slot.sql
+full    order\wave_cancel_tasks.sql
+full    order\qty_change_after_wave.sql
+full    order\auto_wave_name.sql
+full    order\writeunit_qtyupdate_cancel.sql
+full    order\target_zone.sql
+full    storein\storein_restricted_zone.sql
+full    marking\short_order_policy.sql
+full    marking\vsku_without_batch.sql
+full    marking\marking_row_sku_batch.sql
+full    marking\barcode_and_sku_same_wave.sql
+full    observer\dock_round_robin.sql
+full    observer\level2_to_ha.sql
+full    observer\suspicious_location_userid.sql
+full    observer\marking_archive.sql
+full    observer\blockers_and_location_taken.sql
+full    gtp_qc\qc_station.sql
+full    gtp_qc\tote_transfer.sql
+full    gtp_qc\pick_log_order_sku.sql
+full    dms_repl\tote_rounding.sql
+full    dms_repl\sku_slotting_only.sql
+full    dms_repl\order_based_request.sql
+full    dms_repl\short_alert.sql
+full    dms_repl\rejected_tote.sql
+full    dms_repl\usable_dms_stock.sql
+full    dms_repl\refill_tote_sap_wait.sql
+full    ha_repl\task_sync_level_check.sql
+full    ha_repl\wave_fields.sql
+full    ha_repl\plan_on_batch.sql
+full    ha_repl\three_wave_window.sql
+full    ha_repl\time_window.sql
+full    ha_repl\failed_task_replan.sql
+full    ha_repl\har_dmsr_wave_close.sql
+full    ha_repl\wave_receive_priority_cancel.sql
+full    ha_repl\plan_ledger_release.sql
+full    ha_repl\return_plan.sql
+full    ha_repl\wave_status_readiness.sql
+full    dispatch\inventory_by_zone.sql
+full    dispatch\confirm_outbound.sql
+full    dispatch\pallet_stored_out_flag.sql
+full    jobs_alerts\replenishment_jobs.sql
+full    jobs_alerts\replenishment_alerts.sql
+full    jobs_alerts\sweep_trigger.sql
+manual  observer\load_one_command_per_resource.sql

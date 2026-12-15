@@ -1,0 +1,11 @@
+# Changes to the shared AI workflow rules need the team lead's approval.
+# Replace @your-org/team-leads with your team or user. Enable "Require review from Code Owners" in branch protection.
+/.claude/                @your-org/team-leads
+/.githooks/              @your-org/team-leads
+/.github/                @your-org/team-leads
+/scripts/ai-workflow/    @your-org/team-leads
+/.mcp.json               @your-org/team-leads
+CLAUDE.md                @your-org/team-leads
+
+# Shared product code needs a product owner/architect review.
+/src/Product/            @your-org/product-architects

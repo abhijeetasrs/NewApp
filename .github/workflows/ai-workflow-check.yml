@@ -1,0 +1,43 @@
+name: AI workflow checks
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  workflow-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Unit-test the workflow rules
+        shell: pwsh
+        run: |
+          Install-Module Pester -MinimumVersion 5.0 -Force -Scope CurrentUser
+          Invoke-Pester ./scripts/ai-workflow/ScopeRules.Tests.ps1 -CI
+
+      - name: Check ticket, plan approval, scope and PR description
+        shell: pwsh
+        env:
+          BASE_REF: origin/${{ github.base_ref }}
+          BRANCH: ${{ github.head_ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: ./scripts/ai-workflow/check-pr.ps1 -BaseRef $env:BASE_REF -BranchName $env:BRANCH -PrBody $env:PR_BODY -RequirePrBody
+
+  build-and-test:
+    runs-on: ubuntu-latest   # use windows-latest if the solution needs Windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json   # or: dotnet-version: '8.0.x'
+      - run: dotnet build --configuration Release
+      - run: dotnet test --configuration Release --no-build
+      # Enable once the existing code passes it (otherwise every PR fails on old formatting):
+      # - run: dotnet format --verify-no-changes

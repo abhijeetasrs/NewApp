@@ -1,0 +1,16 @@
+{
+  "mainBranch": "main",
+  "maintenanceBranchPattern": "^release/",
+  "jiraKeyPattern": "[A-Z][A-Z0-9]+-[0-9]+",
+  "productPaths": ["src/Product/", "tests/Product/", "database/", "tests/db/"],
+  "projectRoots": ["src/Projects/", "tests/Projects/"],
+  "sharedPaths": ["docs/"],
+  "planFolder": "docs/changes/",
+  "unrestrictedPaths": ["docs/release-notes/", ".pr-body.md"],
+  "protectedPaths": [".claude/", ".githooks/", ".github/", ".azuredevops/", "scripts/ai-workflow/", ".mcp.json"],
+  "planApprovers": [],
+  "dbFolder": "database/",
+  "dbTestsFolder": "tests/db/",
+  "dbRollbackSuffix": "_rollback.sql",
+  "dbTestDatabasePattern": "_Tests$"
+}
