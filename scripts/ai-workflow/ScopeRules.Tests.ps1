@@ -156,7 +156,7 @@ Describe 'Database guard: shell commands' {
 }
 
 Describe 'Database guard: secrets in files' {
-    It 'finds a SQLCMDPASSWORD value'  { Test-TextHasSecret '$env:SQLCMDPASSWORD = ''Qwerty1''' | Should -Match 'SQLCMDPASSWORD' }
+    It 'finds a SQLCMDPASSWORD value'  { Test-TextHasSecret '$env:SQLCMDPASSWORD = ''Example1''' | Should -Match 'SQLCMDPASSWORD' }
     It 'finds Password= in a connection string' { Test-TextHasSecret '"Server=s;Password=abc123;"' | Should -Match 'Password' }
     It 'finds sqlcmd -P'               { Test-TextHasSecret 'sqlcmd -S s -U u -P abc123 -Q "SELECT 1"' | Should -Match '-P' }
     It 'allows placeholders and variables' {
