@@ -12,7 +12,7 @@ tests\
   _template.sql      copy this to write a new test
   _common\           00_TestData.sql (test data), 01_TestHelpers.sql (team ZZTEST helper procs, test DB only),
                      _begin.sql / _end.sql (check helpers), rename_map.txt
-  order\  marking\  storein\  observer\  gtp_qc\  dms_repl\  ha_repl\  dispatch\  jobs_alerts\
+  order\  marking\  storein\  observer\  gtp_qc\  dms_repl\  ha_repl\  dispatch\  jobs_alerts\  rules\
   results\           one folder per run: summary.txt + the full output of every test (newest 20 kept, -KeepResults)
 ```
 
@@ -27,6 +27,7 @@ tests\
 | ha_repl | HA replenishment planner P1–P11, HAT / HAR, wave close, failures |
 | dispatch | Dispatch totes, inventory by zone, confirm outbound |
 | jobs_alerts | SQL Agent jobs, alerts (notification outbox) |
+| rules | Rule lookups on Common_Master_Rule |
 
 ## Running the suite
 
